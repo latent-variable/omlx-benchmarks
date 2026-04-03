@@ -1,0 +1,639 @@
+{
+  "system": {
+    "runner": "oMLX",
+    "framework": "MLX",
+    "hardware": "MacBook M5 128GB",
+    "generated_on": "2026-04-02",
+    "notes": "User-provided benchmark results grouped for direct model comparison."
+  },
+  "comparison_groups": [
+    {
+      "id": "small_moe",
+      "label": "Small MoE",
+      "description": "Small MoE head-to-head: Gemma 4 26B A4B IT 4-bit versus Qwen 3.5 35B A3B 4-bit.",
+      "model_ids": [
+        "gemma-4-26b-a4b-it-4bit",
+        "qwen3.5-35b-a3b-4bit"
+      ],
+      "write_default_aliases": true
+    },
+    {
+      "id": "dense_and_medium_moe",
+      "label": "Dense + Medium MoE",
+      "description": "Dense models plus the medium MoE: Qwen 3.5 27B 4-bit, Gemma 4 31B IT 4-bit, and Qwen 3.5 122B A10B 4-bit.",
+      "model_ids": [
+        "qwen3.5-27b-4bit",
+        "gemma-4-31b-it-4bit",
+        "qwen3.5-122b-a10b-4bit"
+      ],
+      "write_default_aliases": false
+    }
+  ],
+  "models": [
+    {
+      "id": "gemma-4-26b-a4b-it-4bit",
+      "label": "Gemma 4 26B A4B IT 4-bit",
+      "single_request": [
+        {
+          "test": "pp1024/tg128",
+          "prompt_tokens": 1024,
+          "generation_tokens": 128,
+          "ttft_ms": 289.1,
+          "tpot_ms": 12.46,
+          "pp_tps": 3542.2,
+          "tg_tps": 80.9,
+          "e2e_s": 1.872,
+          "throughput": 615.4,
+          "peak_mem_gb": 15.05
+        },
+        {
+          "test": "pp4096/tg128",
+          "prompt_tokens": 4096,
+          "generation_tokens": 128,
+          "ttft_ms": 1048.5,
+          "tpot_ms": 12.67,
+          "pp_tps": 3906.4,
+          "tg_tps": 79.6,
+          "e2e_s": 2.658,
+          "throughput": 1589.4,
+          "peak_mem_gb": 15.43
+        },
+        {
+          "test": "pp8192/tg128",
+          "prompt_tokens": 8192,
+          "generation_tokens": 128,
+          "ttft_ms": 2035.0,
+          "tpot_ms": 14.68,
+          "pp_tps": 4025.5,
+          "tg_tps": 68.6,
+          "e2e_s": 3.900,
+          "throughput": 2133.6,
+          "peak_mem_gb": 15.62
+        },
+        {
+          "test": "pp16384/tg128",
+          "prompt_tokens": 16384,
+          "generation_tokens": 128,
+          "ttft_ms": 4262.7,
+          "tpot_ms": 16.55,
+          "pp_tps": 3843.6,
+          "tg_tps": 60.9,
+          "e2e_s": 6.364,
+          "throughput": 2594.6,
+          "peak_mem_gb": 16.04
+        },
+        {
+          "test": "pp32768/tg128",
+          "prompt_tokens": 32768,
+          "generation_tokens": 128,
+          "ttft_ms": 9747.9,
+          "tpot_ms": 20.56,
+          "pp_tps": 3361.5,
+          "tg_tps": 49.0,
+          "e2e_s": 12.360,
+          "throughput": 2661.6,
+          "peak_mem_gb": 16.82
+        },
+        {
+          "test": "pp65536/tg128",
+          "prompt_tokens": 65536,
+          "generation_tokens": 128,
+          "ttft_ms": 26380.8,
+          "tpot_ms": 31.76,
+          "pp_tps": 2484.2,
+          "tg_tps": 31.7,
+          "e2e_s": 30.415,
+          "throughput": 2159.0,
+          "peak_mem_gb": 18.56
+        }
+      ],
+      "continuous_batching": {
+        "test": "pp1024/tg128",
+        "prompt_tokens": 1024,
+        "generation_tokens": 128,
+        "results": [
+          {
+            "batch_size": 1,
+            "tg_tps": 80.9,
+            "speedup": 1.00,
+            "pp_tps": 3542.2,
+            "pp_tps_per_req": 3542.2,
+            "ttft_ms": 289.1,
+            "e2e_s": 1.872
+          },
+          {
+            "batch_size": 2,
+            "tg_tps": 91.1,
+            "speedup": 1.13,
+            "pp_tps": 3120.1,
+            "pp_tps_per_req": 1560.0,
+            "ttft_ms": 656.2,
+            "e2e_s": 3.466
+          },
+          {
+            "batch_size": 4,
+            "tg_tps": 153.8,
+            "speedup": 1.90,
+            "pp_tps": 3445.8,
+            "pp_tps_per_req": 861.5,
+            "ttft_ms": 1188.6,
+            "e2e_s": 4.518
+          },
+          {
+            "batch_size": 8,
+            "tg_tps": 217.1,
+            "speedup": 2.68,
+            "pp_tps": 3468.9,
+            "pp_tps_per_req": 433.6,
+            "ttft_ms": 2361.4,
+            "e2e_s": 7.078
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen3.5-35b-a3b-4bit",
+      "label": "Qwen 3.5 35B A3B 4-bit",
+      "single_request": [
+        {
+          "test": "pp1024/tg128",
+          "prompt_tokens": 1024,
+          "generation_tokens": 128,
+          "ttft_ms": 454.0,
+          "tpot_ms": 7.86,
+          "pp_tps": 2255.4,
+          "tg_tps": 128.2,
+          "e2e_s": 1.452,
+          "throughput": 793.2,
+          "peak_mem_gb": 19.25
+        },
+        {
+          "test": "pp4096/tg128",
+          "prompt_tokens": 4096,
+          "generation_tokens": 128,
+          "ttft_ms": 1136.4,
+          "tpot_ms": 8.15,
+          "pp_tps": 3604.3,
+          "tg_tps": 123.7,
+          "e2e_s": 2.171,
+          "throughput": 1945.7,
+          "peak_mem_gb": 20.19
+        },
+        {
+          "test": "pp8192/tg128",
+          "prompt_tokens": 8192,
+          "generation_tokens": 128,
+          "ttft_ms": 2060.1,
+          "tpot_ms": 8.47,
+          "pp_tps": 3976.5,
+          "tg_tps": 119.0,
+          "e2e_s": 3.136,
+          "throughput": 2653.3,
+          "peak_mem_gb": 20.50
+        },
+        {
+          "test": "pp16384/tg128",
+          "prompt_tokens": 16384,
+          "generation_tokens": 128,
+          "ttft_ms": 4222.0,
+          "tpot_ms": 9.74,
+          "pp_tps": 3880.6,
+          "tg_tps": 103.5,
+          "e2e_s": 5.459,
+          "throughput": 3025.0,
+          "peak_mem_gb": 21.19
+        },
+        {
+          "test": "pp32768/tg128",
+          "prompt_tokens": 32768,
+          "generation_tokens": 128,
+          "ttft_ms": 9815.1,
+          "tpot_ms": 10.84,
+          "pp_tps": 3338.5,
+          "tg_tps": 93.0,
+          "e2e_s": 11.191,
+          "throughput": 2939.4,
+          "peak_mem_gb": 22.50
+        },
+        {
+          "test": "pp65536/tg128",
+          "prompt_tokens": 65536,
+          "generation_tokens": 128,
+          "ttft_ms": 28113.5,
+          "tpot_ms": 14.83,
+          "pp_tps": 2331.1,
+          "tg_tps": 68.0,
+          "e2e_s": 29.997,
+          "throughput": 2189.0,
+          "peak_mem_gb": 25.16
+        }
+      ],
+      "continuous_batching": {
+        "test": "pp1024/tg128",
+        "prompt_tokens": 1024,
+        "generation_tokens": 128,
+        "results": [
+          {
+            "batch_size": 1,
+            "tg_tps": 128.2,
+            "speedup": 1.00,
+            "pp_tps": 2255.4,
+            "pp_tps_per_req": 2255.4,
+            "ttft_ms": 454.0,
+            "e2e_s": 1.452
+          },
+          {
+            "batch_size": 2,
+            "tg_tps": 218.9,
+            "speedup": 1.71,
+            "pp_tps": 2055.4,
+            "pp_tps_per_req": 1027.7,
+            "ttft_ms": 996.2,
+            "e2e_s": 2.166
+          },
+          {
+            "batch_size": 4,
+            "tg_tps": 325.6,
+            "speedup": 2.54,
+            "pp_tps": 2074.1,
+            "pp_tps_per_req": 518.5,
+            "ttft_ms": 1974.7,
+            "e2e_s": 3.547
+          },
+          {
+            "batch_size": 8,
+            "tg_tps": 424.5,
+            "speedup": 3.31,
+            "pp_tps": 2126.1,
+            "pp_tps_per_req": 265.8,
+            "ttft_ms": 3852.8,
+            "e2e_s": 6.265
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen3.5-27b-4bit",
+      "label": "Qwen 3.5 27B 4-bit",
+      "single_request": [
+        {
+          "test": "pp1024/tg128",
+          "prompt_tokens": 1024,
+          "generation_tokens": 128,
+          "ttft_ms": 2284.0,
+          "tpot_ms": 36.88,
+          "pp_tps": 448.3,
+          "tg_tps": 27.3,
+          "e2e_s": 6.968,
+          "throughput": 165.3,
+          "peak_mem_gb": 15.85
+        },
+        {
+          "test": "pp4096/tg128",
+          "prompt_tokens": 4096,
+          "generation_tokens": 128,
+          "ttft_ms": 7150.9,
+          "tpot_ms": 35.87,
+          "pp_tps": 572.8,
+          "tg_tps": 28.1,
+          "e2e_s": 11.706,
+          "throughput": 360.8,
+          "peak_mem_gb": 17.39
+        },
+        {
+          "test": "pp8192/tg128",
+          "prompt_tokens": 8192,
+          "generation_tokens": 128,
+          "ttft_ms": 13372.3,
+          "tpot_ms": 36.07,
+          "pp_tps": 612.6,
+          "tg_tps": 27.9,
+          "e2e_s": 17.953,
+          "throughput": 463.4,
+          "peak_mem_gb": 18.02
+        },
+        {
+          "test": "pp16384/tg128",
+          "prompt_tokens": 16384,
+          "generation_tokens": 128,
+          "ttft_ms": 26470.0,
+          "tpot_ms": 40.02,
+          "pp_tps": 619.0,
+          "tg_tps": 25.2,
+          "e2e_s": 31.553,
+          "throughput": 523.3,
+          "peak_mem_gb": 19.29
+        },
+        {
+          "test": "pp32768/tg128",
+          "prompt_tokens": 32768,
+          "generation_tokens": 128,
+          "ttft_ms": 57723.3,
+          "tpot_ms": 46.87,
+          "pp_tps": 567.7,
+          "tg_tps": 21.5,
+          "e2e_s": 63.676,
+          "throughput": 516.6,
+          "peak_mem_gb": 21.82
+        },
+        {
+          "test": "pp65536/tg128",
+          "prompt_tokens": 65536,
+          "generation_tokens": 128,
+          "ttft_ms": 144520.7,
+          "tpot_ms": 61.63,
+          "pp_tps": 453.5,
+          "tg_tps": 16.4,
+          "e2e_s": 152.348,
+          "throughput": 431.0,
+          "peak_mem_gb": 26.88
+        }
+      ],
+      "continuous_batching": {
+        "test": "pp1024/tg128",
+        "prompt_tokens": 1024,
+        "generation_tokens": 128,
+        "results": [
+          {
+            "batch_size": 1,
+            "tg_tps": 27.3,
+            "speedup": 1.00,
+            "pp_tps": 448.3,
+            "pp_tps_per_req": 448.3,
+            "ttft_ms": 2284.0,
+            "e2e_s": 6.968
+          },
+          {
+            "batch_size": 2,
+            "tg_tps": 41.8,
+            "speedup": 1.53,
+            "pp_tps": 541.4,
+            "pp_tps_per_req": 270.7,
+            "ttft_ms": 3782.7,
+            "e2e_s": 9.902
+          },
+          {
+            "batch_size": 4,
+            "tg_tps": 52.5,
+            "speedup": 1.92,
+            "pp_tps": 520.6,
+            "pp_tps_per_req": 130.2,
+            "ttft_ms": 7867.9,
+            "e2e_s": 17.615
+          },
+          {
+            "batch_size": 8,
+            "tg_tps": 58.3,
+            "speedup": 2.14,
+            "pp_tps": 532.1,
+            "pp_tps_per_req": 66.5,
+            "ttft_ms": 15395.1,
+            "e2e_s": 32.973
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemma-4-31b-it-4bit",
+      "label": "Gemma 4 31B IT 4-bit",
+      "single_request": [
+        {
+          "test": "pp1024/tg128",
+          "prompt_tokens": 1024,
+          "generation_tokens": 128,
+          "ttft_ms": 2743.9,
+          "tpot_ms": 53.50,
+          "pp_tps": 373.2,
+          "tg_tps": 18.8,
+          "e2e_s": 9.538,
+          "throughput": 120.8,
+          "peak_mem_gb": 18.86
+        },
+        {
+          "test": "pp4096/tg128",
+          "prompt_tokens": 4096,
+          "generation_tokens": 128,
+          "ttft_ms": 9171.5,
+          "tpot_ms": 55.29,
+          "pp_tps": 446.6,
+          "tg_tps": 18.2,
+          "e2e_s": 16.193,
+          "throughput": 260.9,
+          "peak_mem_gb": 20.51
+        },
+        {
+          "test": "pp8192/tg128",
+          "prompt_tokens": 8192,
+          "generation_tokens": 128,
+          "ttft_ms": 16755.5,
+          "tpot_ms": 63.32,
+          "pp_tps": 488.9,
+          "tg_tps": 15.9,
+          "e2e_s": 24.797,
+          "throughput": 335.5,
+          "peak_mem_gb": 20.73
+        },
+        {
+          "test": "pp16384/tg128",
+          "prompt_tokens": 16384,
+          "generation_tokens": 128,
+          "ttft_ms": 34903.3,
+          "tpot_ms": 80.51,
+          "pp_tps": 469.4,
+          "tg_tps": 12.5,
+          "e2e_s": 45.128,
+          "throughput": 365.9,
+          "peak_mem_gb": 21.52
+        },
+        {
+          "test": "pp32768/tg128",
+          "prompt_tokens": 32768,
+          "generation_tokens": 128,
+          "ttft_ms": 81106.5,
+          "tpot_ms": 117.09,
+          "pp_tps": 404.0,
+          "tg_tps": 8.6,
+          "e2e_s": 95.978,
+          "throughput": 342.7,
+          "peak_mem_gb": 23.85
+        },
+        {
+          "test": "pp65536/tg128",
+          "prompt_tokens": 65536,
+          "generation_tokens": 128,
+          "ttft_ms": 212604.7,
+          "tpot_ms": 184.36,
+          "pp_tps": 308.3,
+          "tg_tps": 5.5,
+          "e2e_s": 236.019,
+          "throughput": 278.2,
+          "peak_mem_gb": 28.63
+        }
+      ],
+      "continuous_batching": {
+        "test": "pp1024/tg128",
+        "prompt_tokens": 1024,
+        "generation_tokens": 128,
+        "results": [
+          {
+            "batch_size": 1,
+            "tg_tps": 18.8,
+            "speedup": 1.00,
+            "pp_tps": 373.2,
+            "pp_tps_per_req": 373.2,
+            "ttft_ms": 2743.9,
+            "e2e_s": 9.538
+          },
+          {
+            "batch_size": 2,
+            "tg_tps": 20.5,
+            "speedup": 1.09,
+            "pp_tps": 628.2,
+            "pp_tps_per_req": 314.1,
+            "ttft_ms": 3259.8,
+            "e2e_s": 15.719
+          },
+          {
+            "batch_size": 4,
+            "tg_tps": 28.4,
+            "speedup": 1.51,
+            "pp_tps": 379.3,
+            "pp_tps_per_req": 94.8,
+            "ttft_ms": 10799.3,
+            "e2e_s": 28.845
+          },
+          {
+            "batch_size": 8,
+            "tg_tps": 32.6,
+            "speedup": 1.73,
+            "pp_tps": 402.9,
+            "pp_tps_per_req": 50.4,
+            "ttft_ms": 20334.4,
+            "e2e_s": 51.722
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen3.5-122b-a10b-4bit",
+      "label": "Qwen 3.5 122B A10B 4-bit",
+      "single_request": [
+        {
+          "test": "pp1024/tg128",
+          "prompt_tokens": 1024,
+          "generation_tokens": 128,
+          "ttft_ms": 1002.2,
+          "tpot_ms": 16.33,
+          "pp_tps": 1021.8,
+          "tg_tps": 61.7,
+          "e2e_s": 3.077,
+          "throughput": 374.4,
+          "peak_mem_gb": 65.59
+        },
+        {
+          "test": "pp4096/tg128",
+          "prompt_tokens": 4096,
+          "generation_tokens": 128,
+          "ttft_ms": 2789.3,
+          "tpot_ms": 17.23,
+          "pp_tps": 1468.5,
+          "tg_tps": 58.5,
+          "e2e_s": 4.977,
+          "throughput": 848.6,
+          "peak_mem_gb": 67.04
+        },
+        {
+          "test": "pp8192/tg128",
+          "prompt_tokens": 8192,
+          "generation_tokens": 128,
+          "ttft_ms": 5753.1,
+          "tpot_ms": 18.53,
+          "pp_tps": 1423.9,
+          "tg_tps": 54.4,
+          "e2e_s": 8.106,
+          "throughput": 1026.4,
+          "peak_mem_gb": 67.65
+        },
+        {
+          "test": "pp16384/tg128",
+          "prompt_tokens": 16384,
+          "generation_tokens": 128,
+          "ttft_ms": 12135.3,
+          "tpot_ms": 20.52,
+          "pp_tps": 1350.1,
+          "tg_tps": 49.1,
+          "e2e_s": 14.741,
+          "throughput": 1120.1,
+          "peak_mem_gb": 68.87
+        },
+        {
+          "test": "pp32768/tg128",
+          "prompt_tokens": 32768,
+          "generation_tokens": 128,
+          "ttft_ms": 31330.0,
+          "tpot_ms": 25.91,
+          "pp_tps": 1045.9,
+          "tg_tps": 38.9,
+          "e2e_s": 34.621,
+          "throughput": 950.2,
+          "peak_mem_gb": 71.24
+        },
+        {
+          "test": "pp65536/tg128",
+          "prompt_tokens": 65536,
+          "generation_tokens": 128,
+          "ttft_ms": 111873.7,
+          "tpot_ms": 42.42,
+          "pp_tps": 585.8,
+          "tg_tps": 23.8,
+          "e2e_s": 117.261,
+          "throughput": 560.0,
+          "peak_mem_gb": 76.09
+        }
+      ],
+      "continuous_batching": {
+        "test": "pp1024/tg128",
+        "prompt_tokens": 1024,
+        "generation_tokens": 128,
+        "results": [
+          {
+            "batch_size": 1,
+            "tg_tps": 61.7,
+            "speedup": 1.00,
+            "pp_tps": 1021.8,
+            "pp_tps_per_req": 1021.8,
+            "ttft_ms": 1002.2,
+            "e2e_s": 3.077
+          },
+          {
+            "batch_size": 2,
+            "tg_tps": 73.8,
+            "speedup": 1.20,
+            "pp_tps": 767.1,
+            "pp_tps_per_req": 383.6,
+            "ttft_ms": 2669.6,
+            "e2e_s": 6.140
+          },
+          {
+            "batch_size": 4,
+            "tg_tps": 90.6,
+            "speedup": 1.47,
+            "pp_tps": 673.2,
+            "pp_tps_per_req": 168.3,
+            "ttft_ms": 6084.5,
+            "e2e_s": 11.738
+          },
+          {
+            "batch_size": 8,
+            "tg_tps": 114.3,
+            "speedup": 1.85,
+            "pp_tps": 702.7,
+            "pp_tps_per_req": 87.8,
+            "ttft_ms": 11658.0,
+            "e2e_s": 20.619
+          }
+        ]
+      }
+    }
+  ]
+}

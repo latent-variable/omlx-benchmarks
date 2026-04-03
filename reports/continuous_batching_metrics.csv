@@ -1,0 +1,9 @@
+model_id,model_label,legend_label,test,prompt_tokens,generation_tokens,batch_size,tg_tps,speedup,pp_tps,pp_tps_per_req,ttft_ms,e2e_s,ttft_s
+gemma-4-26b-a4b-it-4bit,Gemma 4 26B A4B IT 4-bit,Gemma 4 26B A4B IT,pp1024/tg128,1024,128,1,80.9,1.0,3542.2,3542.2,289.1,1.872,0.2891
+qwen3.5-35b-a3b-4bit,Qwen 3.5 35B A3B 4-bit,Qwen 3.5 35B A3B,pp1024/tg128,1024,128,1,128.2,1.0,2255.4,2255.4,454.0,1.452,0.454
+gemma-4-26b-a4b-it-4bit,Gemma 4 26B A4B IT 4-bit,Gemma 4 26B A4B IT,pp1024/tg128,1024,128,2,91.1,1.13,3120.1,1560.0,656.2,3.466,0.6562
+qwen3.5-35b-a3b-4bit,Qwen 3.5 35B A3B 4-bit,Qwen 3.5 35B A3B,pp1024/tg128,1024,128,2,218.9,1.71,2055.4,1027.7,996.2,2.166,0.9962000000000001
+gemma-4-26b-a4b-it-4bit,Gemma 4 26B A4B IT 4-bit,Gemma 4 26B A4B IT,pp1024/tg128,1024,128,4,153.8,1.9,3445.8,861.5,1188.6,4.518,1.1885999999999999
+qwen3.5-35b-a3b-4bit,Qwen 3.5 35B A3B 4-bit,Qwen 3.5 35B A3B,pp1024/tg128,1024,128,4,325.6,2.54,2074.1,518.5,1974.7,3.547,1.9747000000000001
+gemma-4-26b-a4b-it-4bit,Gemma 4 26B A4B IT 4-bit,Gemma 4 26B A4B IT,pp1024/tg128,1024,128,8,217.1,2.68,3468.9,433.6,2361.4,7.078,2.3614
+qwen3.5-35b-a3b-4bit,Qwen 3.5 35B A3B 4-bit,Qwen 3.5 35B A3B,pp1024/tg128,1024,128,8,424.5,3.31,2126.1,265.8,3852.8,6.265,3.8528000000000002
